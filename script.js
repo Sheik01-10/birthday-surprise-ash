@@ -575,3 +575,7 @@ async function sendFinalMessage() {
         sendButton.disabled = false;
     }
 }
+
+window.goToPage = goToPage;
+window.nextQuestion = nextQuestion;
+window.sendFinalMessage = sendFinalMessage;
