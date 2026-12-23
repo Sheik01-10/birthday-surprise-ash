@@ -1,0 +1,25 @@
+{
+  "name": "haseena-birthday-surprise",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "vite",
+    "server": "node server.js",
+    "mongo": "C:\\Users\\DELL\\mongodb\\mongodb-win32-x86_64-windows-8.0.4\\bin\\mongod.exe --dbpath C:\\Users\\DELL\\mongodb\\data --port 27017 --bind_ip 127.0.0.1",
+    "build": "vite build",
+    "start": "node server.js",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  },
+  "dependencies": {
+    "concurrently": "^10.1.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongodb": "^8.0.0"
+  }
+}

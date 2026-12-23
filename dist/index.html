@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Haseena Mariyam 🥳</title>
+
+  <link rel="stylesheet" crossorigin href="/assets/index-jSJxEmV9.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND CATS -->
+    <div class="cats">
+        <div class="cat cat1">🐱</div>
+        <div class="cat cat2">🐈</div>
+        <div class="cat cat3">🐱</div>
+        <div class="cat cat4">🐈‍⬛</div>
+    </div>
+
+    <!-- SPARKLES -->
+    <div class="sparkles">
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+        <span>✦</span>
+        <span>✧</span>
+    </div>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop>
+        <source src="data:audio/mpeg;base64," type="audio/mpeg">
+    </audio>
+
+
+    <!-- ================= PAGE 1 ================= -->
+
+    <section id="page1" class="page active">
+
+        <div class="birthday-card">
+
+            <p class="small-title">A Special Day For</p>
+
+            <h1>Happy Birthday 🎂</h1>
+
+            <h2>Haseena Mariyam 🥳</h2>
+
+            <p>Today is all about you! ✨</p>
+
+            <button onclick="goToPage(2)">
+                Start the Surprise →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PAGE 2 ================= -->
+
+    <section id="page2" class="page">
+
+        <div class="birthday-card">
+
+            <h1>🎁 Surprise!</h1>
+
+            <p>Something special is waiting for you...</p>
+
+            <button onclick="goToPage(3)">
+                Open Surprise ✨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PAGE 3 ================= -->
+
+    <section id="page3" class="page">
+
+        <div class="birthday-card question-card">
+
+            <p id="questionNumber">
+                Question 1 of 4
+            </p>
+
+            <h2 id="questionText">
+                Question
+            </h2>
+
+            <!-- OPTIONS -->
+            <div id="optionsBox"></div>
+
+
+            <!-- SONG INPUT -->
+            <div id="songBox" class="special-box">
+
+                <p>Which song would you like? 🎵</p>
+
+                <input
+                    type="text"
+                    id="songInput"
+                    placeholder="Type the song name..."
+                >
+
+            </div>
+
+
+            <!-- VIDEO -->
+            <div id="videoBox" class="special-box">
+
+                <video id="wishVideo" controls playsinline>
+
+                    <source src="/assets/birthday-video-BXbUAAdP.mp4" type="video/mp4">
+
+                    Your browser does not support video.
+
+                </video>
+
+                <p class="video-text">
+                    Epdi Iruku 😅😁
+                </p>
+
+            </div>
+
+
+            <!-- SURAH INPUT -->
+            <div id="surahBox" class="special-box">
+
+                <p>Un Name la oru Surah iruku theriyuma? 🕌</p>
+
+                <input
+                    type="text"
+                    id="surahInput"
+                    placeholder="Type the Surah name..."
+                >
+
+            </div>
+
+
+            <!-- SURAH IMAGE -->
+            <div id="surahImageBox" class="special-box">
+
+                <img
+                    src="/assets/surah-BNuOQUKZ.png"
+                    alt="Surah"
+                    id="surahImage"
+                >
+
+            </div>
+
+
+            <!-- ================= Q3 REACTION ================= -->
+
+            <div id="thirdQuestionBox" class="special-box">
+
+                <!-- REACTION -->
+                <div id="thirdReaction"></div>
+
+                <!-- YES REASON INPUT -->
+                <div id="reasonBox">
+
+                    <p>
+                        Oh no! 🥺 Tell me what made you feel that way...
+                    </p>
+
+                    <textarea
+                        id="reasonInput"
+                        placeholder="Type your reason here..."
+                        rows="4"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEXT BUTTON -->
+            <button
+                id="nextButton"
+                onclick="nextQuestion()"
+                disabled
+            >
+                Next →
+            </button>
+
+        </div>
+
+    </section>
+
+   
+<!-- ================= PAGE 4 ================= -->
+
+<section id="page4" class="page">
+
+    <div class="birthday-card final-card">
+
+        <p class="final-subtitle">Time Irundha Padi Pa 😅</p>
+
+        <h1>For You 🐈</h1>
+
+        <div class="message-paper">
+
+            <h2>Assalamualaikum Haseena ...,</h2>
+
+            <div id="personalMessage" class="personal-message"></div>
+
+            <p class="message-signature">— From ,
+                                                Asadhulla & Chat gpt 😅✨</p>
+
+        </div>
+
+        <div class="reply-section">
+
+            <h2>One More Thing...</h2>
+
+            <p>
+                En Kitta Ne Edhavdhu Sollanum Na, Keela Irukkura Text Box-La Sollu Pa! 😊
+            </p>
+
+            <textarea
+                id="replyInput"
+                placeholder="Un thoughts inga sollu pa..."
+                rows="5"
+            ></textarea>
+
+            <button id="sendMessageButton" onclick="sendFinalMessage()">
+                Send Message ✨
+            </button>
+
+            <p id="replyStatus" class="reply-status"></p>
+
+        </div>
+
+        <p class="final-footer">
+            A little surprise, made just for you ✨
+        </p>
+
+    </div>
+
+</section>
+
+   <!-- WEBSITE JAVASCRIPT -->
+<script src="script.js"></script>

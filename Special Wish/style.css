@@ -1,0 +1,568 @@
+
+/* =================================
+   GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #C9BFFF;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #33245c;
+}
+
+
+/* =================================
+   PAGE SYSTEM
+================================= */
+
+.page {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+    transform: scale(1);
+    animation: pageEnter 0.7s ease forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =================================
+   CARD
+================================= */
+
+.birthday-card {
+    width: min(600px, 92%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    border-radius: 30px;
+    box-shadow: 0 20px 50px rgba(80, 50, 130, 0.18);
+    backdrop-filter: blur(15px);
+}
+
+.small-title {
+    font-size: 16px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   BUTTON
+================================= */
+
+button {
+    border: none;
+    outline: none;
+    padding: 14px 25px;
+    margin-top: 20px;
+    border-radius: 15px;
+    background: #B593FA;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(90, 60, 150, 0.25);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =================================
+   QUESTION OPTIONS
+================================= */
+
+#optionsBox {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.answer-option {
+    width: 100%;
+    margin-top: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.answer-option:hover {
+    background: #B593FA;
+}
+
+.answer-option.selected {
+    background: #B593FA;
+    border-color: white;
+    transform: scale(1.02);
+}
+
+
+/* =================================
+   SPECIAL BOX
+================================= */
+
+.special-box {
+    display: none;
+    margin-top: 20px;
+}
+
+.special-box p {
+    margin-bottom: 10px;
+}
+
+
+/* =================================
+   INPUT
+================================= */
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 14px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.5);
+    color: #33245c;
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #B593FA;
+    box-shadow: 0 0 15px rgba(181, 147, 250, 0.35);
+}
+
+textarea {
+    min-height: 110px;
+}
+
+
+/* =================================
+   Q3 REACTION
+================================= */
+
+#thirdQuestionBox {
+    width: 100%;
+    animation: reactionEnter 0.4s ease;
+}
+
+#thirdReaction {
+    font-size: 48px;
+    margin: 15px 0;
+    min-height: 60px;
+    animation: reactionPop 0.5s ease;
+}
+
+#reasonBox {
+    display: none;
+    margin-top: 18px;
+    animation: reactionEnter 0.4s ease;
+}
+
+#reasonBox p {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+#reasonInput {
+    width: 100%;
+    min-height: 110px;
+    line-height: 1.5;
+}
+
+@keyframes reactionPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    70% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes reactionEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   VIDEO
+================================= */
+
+#wishVideo {
+    width: 100%;
+    max-height: 330px;
+    border-radius: 18px;
+    margin-top: 5px;
+    background: black;
+}
+
+.video-text {
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+
+/* =================================
+   SURAH IMAGE
+================================= */
+
+#surahImage {
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+
+/* =================================
+   CATS
+================================= */
+
+.cats {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cat {
+    position: absolute;
+    font-size: 45px;
+    animation: catMove 8s infinite ease-in-out;
+}
+
+.cat1 {
+    top: 10%;
+    left: 5%;
+}
+
+.cat2 {
+    top: 70%;
+    right: 8%;
+    animation-delay: 2s;
+}
+
+.cat3 {
+    bottom: 5%;
+    left: 15%;
+    animation-delay: 4s;
+}
+
+.cat4 {
+    top: 25%;
+    right: 5%;
+    animation-delay: 6s;
+}
+
+@keyframes catMove {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(5deg);
+    }
+}
+
+
+/* =================================
+   SPARKLES
+================================= */
+
+.sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sparkles span {
+    position: absolute;
+    font-size: 25px;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+.sparkles span:nth-child(1) {
+    top: 12%;
+    left: 25%;
+}
+
+.sparkles span:nth-child(2) {
+    top: 30%;
+    left: 80%;
+    animation-delay: 0.5s;
+}
+
+.sparkles span:nth-child(3) {
+    top: 65%;
+    left: 10%;
+    animation-delay: 1s;
+}
+
+.sparkles span:nth-child(4) {
+    top: 80%;
+    left: 70%;
+    animation-delay: 1.5s;
+}
+
+.sparkles span:nth-child(5) {
+    top: 45%;
+    left: 90%;
+    animation-delay: 2s;
+}
+
+.sparkles span:nth-child(6) {
+    top: 20%;
+    left: 60%;
+    animation-delay: 2.5s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3) rotate(180deg);
+    }
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+
+    .birthday-card {
+        padding: 35px 20px;
+        border-radius: 25px;
+        width: 95%;
+        max-height: 88vh;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .cat {
+        font-size: 35px;
+    }
+
+    #wishVideo {
+        max-height: 240px;
+    }
+
+    #thirdReaction {
+        font-size: 42px;
+    }
+
+    #reasonBox p {
+        font-size: 15px;
+    }
+}
+
+/* =================================
+   FINAL BIRTHDAY PAGE
+================================= */
+
+.final-card {
+    width: min(750px, 95%);
+    max-height: 88vh;
+    padding: 35px 28px;
+    background: rgba(255, 255, 255, 0.38);
+    border: 1px solid rgba(255,255,255,0.7);
+}
+
+.final-subtitle {
+    color: #8066B5;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.message-paper {
+    text-align: left;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 22px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 10px 30px rgba(80,50,130,0.10);
+}
+
+.message-paper h2 {
+    color: #60468F;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.personal-message {
+    color: #40345F;
+    font-size: 16px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.message-signature {
+    text-align: right;
+    margin-top: 22px;
+    color: #8066B5;
+    font-weight: 600;
+}
+
+.reply-section {
+    margin-top: 28px;
+    padding: 25px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        rgba(222,210,255,0.85),
+        rgba(255,255,255,0.65)
+    );
+    border: 1px solid rgba(255,255,255,0.75);
+}
+
+.reply-section h2 {
+    font-size: 25px;
+    color: #49346F;
+    margin-bottom: 12px;
+}
+
+.reply-section p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+#replyInput {
+    min-height: 130px;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid #D3C2F4;
+    line-height: 1.7;
+}
+
+#sendMessageButton {
+    width: 100%;
+    background: linear-gradient(135deg, #A77AEF, #7954C8);
+    margin-top: 18px;
+}
+
+.reply-status {
+    margin-top: 12px;
+    font-size: 14px !important;
+    color: #49346F;
+}
+
+.final-footer {
+    margin-top: 22px;
+    color: #8066B5;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .final-card {
+        padding: 25px 16px;
+        max-height: 88vh;
+    }
+
+    .message-paper {
+        padding: 20px 16px;
+    }
+
+    .personal-message {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .reply-section {
+        padding: 20px 15px;
+    }
+
+}
